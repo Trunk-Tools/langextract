@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import dataclasses
 import enum
+from typing import Any
 import uuid
 
 from langextract.core import tokenizer
@@ -190,10 +191,13 @@ class AnnotatedDocument:
     extractions: List of extractions in the document.
     text: Raw text representation of the document.
     tokenized_text: Tokenized text of the document, computed from `text`.
+    source_metadata: Optional metadata about the document source (e.g. PDF
+      path). Defaults to None.
   """
 
   extractions: list[Extraction] | None = None
   text: str | None = None
+  source_metadata: dict[str, Any] | None = None
   _document_id: str | None = dataclasses.field(
       default=None, init=False, repr=False, compare=False
   )
@@ -207,9 +211,11 @@ class AnnotatedDocument:
       document_id: str | None = None,
       extractions: list[Extraction] | None = None,
       text: str | None = None,
+      source_metadata: dict[str, Any] | None = None,
   ):
     self.extractions = extractions
     self.text = text
+    self.source_metadata = source_metadata
     self._document_id = document_id
 
   @property

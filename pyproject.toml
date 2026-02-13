@@ -57,7 +57,8 @@ dependencies = [
 
 [project.optional-dependencies]
 openai = ["openai>=1.50.0"]
-all = ["openai>=1.50.0"]
+pdf = ["pymupdf>=1.25.0"]
+all = ["openai>=1.50.0", "pymupdf>=1.25.0"]
 dev = [
     "pyink~=24.3.0",
     "isort>=5.13.0",
@@ -75,6 +76,10 @@ test = [
 notebook = [
     "ipython>=7.0.0",
     "notebook>=6.0.0"
+]
+html-test = [
+    "beautifulsoup4>=4.12.0",
+    "playwright>=1.40.0",
 ]
 
 [tool.setuptools]
@@ -116,6 +121,7 @@ markers = [
     "live_api: marks tests as requiring live API access",
     "requires_pip: marks tests that perform pip install/uninstall operations",
     "integration: marks integration tests that test multiple components together",
+    "html_rendering: marks tests requiring beautifulsoup4 and/or playwright",
 ]
 
 [tool.pyink]

@@ -45,6 +45,7 @@ __all__ = [
     "exceptions",
     "core",
     "plugins",
+    "postprocess",
 ]
 
 _CACHE: Dict[str, Any] = {}
@@ -79,6 +80,8 @@ _LAZY_MODULES = {
     "tokenizer": "langextract.tokenizer",
     "visualization": "langextract.visualization",
     "core": "langextract.core",
+    "pdf": "langextract.pdf",
+    "postprocess": "langextract.postprocess",
     "plugins": "langextract.plugins",
     "registry": "langextract.registry",  # Backward compat - will emit warning
 }

@@ -63,6 +63,7 @@ class DataLibToDictParameterizedTest(parameterized.TestCase):
                   },
               ],
               "text": "Just a short sentence.",
+              "source_metadata": None,
           },
       ),
       dict(
@@ -115,6 +116,7 @@ class DataLibToDictParameterizedTest(parameterized.TestCase):
                   },
               ],
               "text": "Patient Jane reported a headache.",
+              "source_metadata": None,
           },
       ),
       dict(
@@ -174,6 +176,7 @@ class DataLibToDictParameterizedTest(parameterized.TestCase):
                   },
               ],
               "text": "He has mild chest pain and a cough.",
+              "source_metadata": None,
           },
       ),
   )

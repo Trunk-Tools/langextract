@@ -215,6 +215,16 @@ def extract(
   ):
     text_or_documents = io.download_text_from_url(text_or_documents)
 
+  # Auto-detect PDF input
+  pdf_source_path = None
+  if isinstance(text_or_documents, str) and not io.is_url(text_or_documents):
+    from langextract import pdf  # pylint: disable=import-outside-toplevel
+
+    if pdf.is_pdf_path(text_or_documents):
+      pdf_context = pdf.load_pdf(text_or_documents)
+      pdf_source_path = pdf_context.pdf_path
+      text_or_documents = pdf_context.text
+
   prompt_template = prompting.PromptTemplateStructured(
       description=prompt_description
   )
@@ -346,6 +356,11 @@ def extract(
         tokenizer=tokenizer,
         **alignment_kwargs,
     )
+    if pdf_source_path and isinstance(result, data.AnnotatedDocument):
+      result.source_metadata = {
+          "source_type": "pdf",
+          "pdf_path": pdf_source_path,
+      }
     return result
   else:
     documents = cast(Iterable[data.Document], text_or_documents)

@@ -121,4 +121,5 @@ def dict_to_annotated_document(
       extractions=[
           data.Extraction(**ent) for ent in adoc_dic.get("extractions", [])
       ],
+      source_metadata=adoc_dic.get("source_metadata"),
   )
